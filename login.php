@@ -1,0 +1,182 @@
+<?php
+session_start();
+
+if(isset($_SESSION['loggedInStatus'])){
+    header('Location: index1.php');
+    exit();
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>岡南塑膠發泡有限公司</title>
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <!-- CSS文件載入 -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- js文件載入 -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+    <!-- header/start -->
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="logo">
+            </a>
+            <button class="navbar-toggler" type="button"  data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"  aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link"  href="index.html">首頁</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">關於岡南</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">產品商城</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="job.html">人力資源</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cantact.html">聯絡我們</a>
+                    </li>
+                </ul>
+                 <?php
+                    if(isset($_SESSION['errors']) && count($_SESSION['errors']) > 0){
+                        foreach($_SESSION['errors'] as $error){
+                            ?>
+                            <div class="alert alert-warning"><?= $error; ?></div>
+                            <?php
+                        }
+                        unset($_SESSION['errors']);
+                    }
+
+                    if(isset($_SESSION['message'])){
+                        echo '<div class="alert alert-success">'.$_SESSION['message'].'</div>';
+                        unset($_SESSION['message']);
+                    }
+                ?>
+                
+                <ul class="list-unstyled list-inline ms-auto mt-2 mt-lg-0 mb-lg-0 shop-menu">
+                    <li class="list-inline-item active"><a href="login.php">登入</a></li>
+                    <li class="list-inline-item"><a href="cart.html">購物車</a></li>
+                    <li class="list-inline-item"><a href="checkout.html">結帳</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+    <!-- header/end -->
+    <!-- 登入與註冊/start -->
+    <section class="page-content">
+        <div class="container pt-5 pb-5">
+            <div class="row">
+                <!-- 登入/start -->
+                <div class="col-md-6 mb-5">
+                    <h2>登入</h2>
+                    <form action="login-code.php" method="POST">
+                        <div class="mb-3">
+                            <label for="Email">帳號或Email電子信箱
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="Email" name= "email" placeholder="必填，帳號或Email電子信箱" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="Password">密碼
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input type="password" class="form-control" id="Password" name ="password" placeholder="必填，密碼" required>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <label class="form-check-label">
+                                    <input type="checkbox" class="form-check-input">記住我
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary send-btn" name="loginBtn">登入</button>
+                    </form>
+                </div>
+                <!-- 登入/end -->
+                <!-- 註冊/start -->
+                <div class="col-md-6 mb-5">
+                    <h2>註冊</h2>
+                    <form action="register-code.php" method="POST">
+                        <div class="mb-3">
+                            <label for="RegisteredAccount">帳號
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="RegisteredAccount" name="registeredaccount" placeholder="必填，帳號" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="RegisteredPhone">電話
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="RegisteredPhone" name="registeredphone" placeholder="必填，電話" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="RegisteredEmail">電子信箱
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input type="email" class="form-control" id="RegisteredEmail" name="registeredemail" placeholder="必填，電子信箱" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="RegisteredPassword">密碼
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input type="password" class="form-control" id="RegisteredPassword" name="registeredpassword" placeholder="必填，密碼" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary send-btn" name="registerBtn">註冊</button>
+                    </form>
+                </div>
+                <!-- 註冊/end -->
+            </div>
+        </div>
+    </section>
+    <!-- 登入與註冊/end -->
+    <!-- 頁腳/start -->
+    <footer class="bg-dark">
+        <div class="container pt-3 pt-md-5">
+            <div class="row">
+                <!-- 選單連結/start -->
+                <div class="col-md-6 mb-3">
+                    <ul class="footer-menu">
+                        <li><a href="index.html">首頁</a></li>
+                        <li><a href="about.html">關於岡南</a></li>
+                        <li><a href="product.html">產品商城</a></li>
+                        <li><a href="job.html">人力資源</a></li>
+                        <li><a href="contact.html">連路我們</a></li>
+                        <li><a href="login.html">登入</a></li>
+                        <li><a href="cart.html">購物車</a></li>
+                        <li><a href="checkout.html">結帳</a></li>
+                    </ul>
+                </div>
+                <!-- 選單連結/end -->
+                <!-- 訂閱/start -->
+                <div class="col-md-6 mb-3">
+                    <h6 class="text-white">留下 E-mail，訂閱岡南塑膠發泡，可搶先獲得最新的資訊喔！</h6>
+                    <form action="">
+                        <input type="email" class="form-control mt-3 mb-2" placeholder="請輸入e-mail">
+                        <button type="submit" class="btn btn-primary float-end send-btn">傳送</button>
+                    </form>
+                </div>
+                <!-- 訂閱/end -->
+                <!-- 版權所有/start -->
+                <div class="mt-3">
+                    <p class="text-white text-center">(c) Copyrights 2022 岡南塑膠發泡.</p>
+                </div>
+                <!-- 版權所有/end -->
+            </div>
+    
+        </div>
+    </footer>
+    <!-- 頁腳/end -->
+</body>
+</html>

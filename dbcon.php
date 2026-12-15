@@ -1,0 +1,9 @@
+<?php
+
+$conn = mysqli_connect("localhost:3306","root","","phplogin");
+
+if(!$conn){
+    die("Connection Failed". mysqli_connect_error());
+}
+
+?>f
